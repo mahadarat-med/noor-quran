@@ -10,6 +10,8 @@ import java.io.File
  * show up without the first-run download.
  */
 object BundledPages {
+  // used by the Rawah bundled build
+
   private const val PAGES_DIR = "pages"
   private const val MIN_PAGES = 600
 
@@ -46,9 +48,12 @@ object BundledPages {
   fun ensureAyahInfo(context: Context, target: File) {
     if (target.exists()) return
     try {
-      val dbName = context.assets.list("")?.firstOrNull {
-        it.startsWith("ayahinfo") && it.endsWith(".db")
-      } ?: return
+      val dbName = listOf("", PAGES_DIR).asSequence().mapNotNull { dir ->
+        val name = context.assets.list(dir)?.firstOrNull {
+          it.startsWith("ayahinfo") && it.endsWith(".db")
+        } ?: return@mapNotNull null
+        if (dir.isEmpty()) name else "$dir/$name"
+      }.firstOrNull() ?: return
       target.parentFile?.mkdirs()
       context.assets.open(dbName).use { input ->
         target.outputStream().use { output -> input.copyTo(output, DEFAULT_BUFFER_SIZE) }
