@@ -36,6 +36,28 @@
       "path": "3",
       "hasGaplessAlternative": false,
       "db": null
+    },
+    {
+      "id": 4,
+      "nameResource": "qari_zain_noor",
+      "url": "https://cdn.mp3quran.net/audio/zain-ahmad/r1/",
+      "opusUrl": null,
+      "path": "zain",
+      "hasGaplessAlternative": false,
+      "db": null,
+      "surahOnly": true,
+      "streamingOnly": false
+    },
+    {
+      "id": 5,
+      "nameResource": "qari_nourin_noor",
+      "url": "https://cdn.mp3quran.net/audio/noreen-siddiq/r1/",
+      "opusUrl": null,
+      "path": "nourin",
+      "hasGaplessAlternative": false,
+      "db": null,
+      "surahOnly": true,
+      "streamingOnly": true
     }
   ]
 }
