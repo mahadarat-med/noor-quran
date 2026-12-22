@@ -45,6 +45,8 @@ internal object QariCatalogGenerator {
         .add("path = %S,\n", value.path)
         .add("hasGaplessAlternative = %L,\n", value.hasGaplessAlternative)
         .add("db = %S,\n", value.db)
+        .add("surahOnly = %L,\n", value.surahOnly)
+        .add("streamingOnly = %L,\n", value.streamingOnly)
         .unindent().add("),\n")
     }
     initializer.unindent().add(")")
