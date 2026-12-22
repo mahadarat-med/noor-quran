@@ -10,9 +10,13 @@ data class Qari(
   val path: String,
   val hasGaplessAlternative: Boolean,
   val db: String? = null,
+  val surahOnly: Boolean = false,
+  val streamingOnly: Boolean = false,
 ) {
   val databaseName = if (db.isNullOrEmpty()) null else db
-  val isGapless: Boolean = databaseName != null
+
+  /** true when the reciter has one file per sura (with timings, or plain sura files). */
+  val isGapless: Boolean = databaseName != null || surahOnly
   val hasOpus = opusUrl != null && opusUrl.isNotEmpty()
 
   fun url(extension: String): String {
