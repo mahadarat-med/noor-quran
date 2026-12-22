@@ -28,6 +28,10 @@ class DownloadStarter @Inject constructor(
    * This assumes that, even for gapped audio, the entire sura will be downloaded.
    */
   override fun downloadCompleteSuras(qari: Qari, suras: List<Int>, downloadDatabase: Boolean) {
+    if (qari.streamingOnly) {
+      // streamed only by request: no downloads for this reciter
+      return
+    }
     val basePath = fileManager.audioFileDirectory()
     val baseUri = basePath + qari.path
     val isGapless = qari.isGapless
@@ -45,7 +49,7 @@ class DownloadStarter @Inject constructor(
       putExtra(QuranDownloadService.EXTRA_AUDIO_BATCH, suras.toIntArray())
       putExtra(QuranDownloadService.EXTRA_IS_GAPLESS, isGapless)
       putExtra(QuranDownloadService.EXTRA_METADATA, AudioDownloadMetadata(qari.id))
-      if (downloadDatabase && isGapless) {
+      if (downloadDatabase && isGapless && qari.databaseName != null) {
         putExtra(QuranDownloadService.EXTRA_DOWNLOAD_DATABASE, fileManager.urlForDatabase(qari))
       }
     }
