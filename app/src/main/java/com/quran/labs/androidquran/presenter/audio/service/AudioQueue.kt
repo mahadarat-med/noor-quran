@@ -1,5 +1,6 @@
 package com.quran.labs.androidquran.presenter.audio.service
 
+import com.quran.data.core.QuranConstants.NUMBER_OF_SURAS
 import com.quran.data.core.QuranInfo
 import com.quran.data.model.SuraAyah
 import com.quran.labs.androidquran.common.audio.model.playback.AudioRequest
@@ -74,6 +75,23 @@ class AudioQueue(private val quranInfo: QuranInfo,
       playbackInfo = playbackInfo.copy(shouldPlayBasmallah = false)
     }
     return result
+  }
+
+  /**
+   * Moves to the first ayah of the next sura. Used for reciters with one file per sura and no
+   * ayah timings (QariItem.surahOnly): the end of the file is the end of the sura.
+   */
+  fun playNextSura(): Boolean {
+    val current = playbackInfo.currentAyah
+    if (current.sura >= NUMBER_OF_SURAS) {
+      return false
+    }
+    playbackInfo = playbackInfo.copy(
+      currentAyah = SuraAyah(current.sura + 1, 1),
+      timesPlayed = 1,
+      shouldPlayBasmallah = false
+    )
+    return true
   }
 
   fun getUrl(): String? {
