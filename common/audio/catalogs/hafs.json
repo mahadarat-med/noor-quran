@@ -31,9 +31,9 @@
     {
       "id": 3,
       "nameResource": "qari_sudais_noor",
-      "url": "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/",
+      "url": "https://mirrors.quranicaudio.com/everyayah/Abdurrahmaan_As-Sudais_192kbps/",
       "opusUrl": null,
-      "path": "sudais",
+      "path": "3",
       "hasGaplessAlternative": false,
       "db": null
     }
