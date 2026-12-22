@@ -46,7 +46,7 @@ constructor(
     if (audioPathInfo != null) {
       // override streaming if all the files are already downloaded
       val stream = if (shouldStream) {
-        !haveAllFiles(audioPathInfo, start, end)
+        !haveAllFiles(audioPathInfo, start, end, qari.isGapless)
       } else {
         false
       }
@@ -127,6 +127,11 @@ constructor(
 
   private fun getDownloadIntent(screen: AudioPresenterScreen, request: AudioRequest): Intent? {
     val qari = request.qari
+    if (qari.streamingOnly) {
+      // streamed only by request: no downloads for this reciter
+      return null
+    }
+
     val audioPathInfo = request.audioPathInfo
     val path = audioPathInfo.localDirectory
     val gaplessDb = audioPathInfo.gaplessDatabase
@@ -163,7 +168,7 @@ constructor(
         putExtra(QuranDownloadService.EXTRA_START_VERSE, request.start)
         putExtra(QuranDownloadService.EXTRA_END_VERSE, request.start)
       }
-    } else if (!request.shouldStream && !haveAllFiles(audioPathInfo, request.start, request.end)) {
+    } else if (!request.shouldStream && !haveAllFiles(audioPathInfo, request.start, request.end, qari.isGapless)) {
       val title = quranDisplayData.getNotificationTitle(
         appContext, request.start, request.end, qari.isGapless
       )
@@ -196,10 +201,11 @@ constructor(
       if (localPath != null) {
         val databasePath = audioUtil.getQariDatabasePathIfGapless(qari)
         val extension = audioExtensionDecider.audioExtensionForQari(qari)
-        val urlFormat = if (databasePath.isNullOrEmpty()) {
-          localPath + File.separator + "%d" + File.separator + "%d" + ".$extension"
-        } else {
+        // one file per sura for gapless reciters and for sura-file reciters without timings
+        val urlFormat = if (qari.isGapless) {
           localPath + File.separator + "%03d" + ".$extension"
+        } else {
+          localPath + File.separator + "%d" + File.separator + "%d" + ".$extension"
         }
         return AudioPathInfo(
           urlFormat, localPath, databasePath,
@@ -210,10 +216,15 @@ constructor(
     return null
   }
 
-  private fun haveAllFiles(audioPathInfo: AudioPathInfo, start: SuraAyah, end: SuraAyah): Boolean {
+  private fun haveAllFiles(
+    audioPathInfo: AudioPathInfo,
+    start: SuraAyah,
+    end: SuraAyah,
+    isGapless: Boolean
+  ): Boolean {
     return audioUtil.haveAllFiles(
       audioPathInfo.urlFormat,
-      audioPathInfo.localDirectory, start, end, audioPathInfo.gaplessDatabase != null,
+      audioPathInfo.localDirectory, start, end, isGapless,
       audioPathInfo.allowedExtensions
     )
   }
