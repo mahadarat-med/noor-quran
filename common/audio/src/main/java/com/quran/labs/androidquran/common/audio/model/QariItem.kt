@@ -14,13 +14,15 @@ data class QariItem(
   val opusUrl: String? = null,
   val path: String,
   val hasGaplessAlternative: Boolean,
-  val db: String? = null
+  val db: String? = null,
+  val surahOnly: Boolean = false,
+  val streamingOnly: Boolean = false
 ) : Parcelable {
   @IgnoredOnParcel
   val databaseName = if (db.isNullOrEmpty()) null else db
 
   val isGapless: Boolean
-    get() = databaseName != null
+    get() = databaseName != null || surahOnly
 
   fun hasOpus() = opusUrl != null && opusUrl.isNotEmpty()
 
@@ -41,7 +43,9 @@ data class QariItem(
         opusUrl = qari.opusUrl,
         path = qari.path,
         hasGaplessAlternative = qari.hasGaplessAlternative,
-        db = qari.db
+        db = qari.db,
+        surahOnly = qari.surahOnly,
+        streamingOnly = qari.streamingOnly
       )
     }
   }
