@@ -63,6 +63,9 @@ class QuranFileUtils @Inject constructor(
   // that we specify (ex if version is 3, check for a .v3 file).
   @WorkerThread
   override fun isVersion(widthParam: String, version: Int): Boolean {
+    if (BundledPages.isAvailable(appContext)) {
+      return true
+    }
     // version 1 or below are true as long as you have images
     return version <= 1 || hasVersionFile(widthParam, version)
   }
@@ -133,6 +136,9 @@ class QuranFileUtils @Inject constructor(
     totalPages: Int,
     makeDirectory: Boolean,
   ): Boolean {
+    if (BundledPages.isAvailable(appContext)) {
+      return true
+    }
     val quranDirectory = getQuranImagesDirectory(widthParam)
     Timber.d("haveAllImages: for width %s, directory is: %s", widthParam, quranDirectory)
     if (quranDirectory.isDirectory) {
@@ -182,7 +188,9 @@ class QuranFileUtils @Inject constructor(
     val options = Options()
     options.inPreferredConfig = ALPHA_8
     val bitmap = BitmapFactory.decodeFile(File(location, filename).absolutePath, options)
-    return bitmap?.let { Response(it) } ?: Response(Response.ERROR_FILE_NOT_FOUND)
+    return bitmap?.let { Response(it) }
+      ?: BundledPages.openBitmap(appContext, filename, options)?.let { Response(it) }
+      ?: Response(Response.ERROR_FILE_NOT_FOUND)
   }
 
   private fun writeNoMediaFile(parentDir: File): Boolean {
@@ -524,7 +532,11 @@ class QuranFileUtils @Inject constructor(
   override fun haveAyaPositionFile(): Boolean {
     val base = quranAyahDatabaseDirectory
     val filename = ayaPositionFileName
-    return File(base, filename).exists()
+    val file = File(base, filename)
+    if (!file.exists()) {
+      BundledPages.ensureAyahInfo(appContext, file)
+    }
+    return file.exists()
   }
 
   fun hasTranslation(fileName: String): Boolean {
