@@ -27,6 +27,15 @@
       "path": "2",
       "hasGaplessAlternative": false,
       "db": null
+    },
+    {
+      "id": 3,
+      "nameResource": "qari_sudais_noor",
+      "url": "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/",
+      "opusUrl": null,
+      "path": "sudais",
+      "hasGaplessAlternative": false,
+      "db": null
     }
   ]
 }
