@@ -17,5 +17,7 @@ internal data class QariCatalogEntry(
   val path: String,
   val hasGaplessAlternative: Boolean,
   val opusUrl: String? = null,
-  val db: String? = null
+  val db: String? = null,
+  val surahOnly: Boolean = false,
+  val streamingOnly: Boolean = false
 )
