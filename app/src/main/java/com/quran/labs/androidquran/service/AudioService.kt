@@ -1109,7 +1109,14 @@ class AudioService : Service(), Player.Listener {
       val localAudioQueue = audioQueue ?: return
       val localAudioRequest = audioRequest ?: return
       val beforeSura = localAudioQueue.getCurrentSura()
-      if (localAudioQueue.playNextAyah(false)) {
+      if (localAudioRequest.isGapless() && localAudioRequest.qari.databaseName == null) {
+        // sura files without ayah timings: end of file means end of sura
+        if (localAudioQueue.playNextSura()) {
+          playAudio(false)
+        } else {
+          processStopRequest(true)
+        }
+      } else if (localAudioQueue.playNextAyah(false)) {
         if (localAudioRequest.isGapless() && beforeSura == localAudioQueue.getCurrentSura()
         ) {
           // we're actually repeating, but we reached the end of the file before we could
