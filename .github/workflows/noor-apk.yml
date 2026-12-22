@@ -25,6 +25,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Bundle mushaf pages
+        run: |
+          set -e
+          curl -sL -o /tmp/images.zip https://quran.app/data/images_1024.zip
+          ls -l /tmp/images.zip
+          mkdir -p app/src/main/assets/pages
+          unzip -q -j /tmp/images.zip -d app/src/main/assets/pages
+          ls app/src/main/assets/pages | wc -l
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
@@ -34,13 +43,13 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out
-          find app/build/outputs/apk -name "*.apk" -print -exec cp {} out/noor-quran-debug.apk \;
+          find app/build/outputs/apk -name "*.apk" -print -exec cp {} out/rawah-bundled.apk \;
           ls -la out
 
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: noor-build-${{ github.run_number }}
-          name: Noor build ${{ github.run_number }}
-          body: "Debug APK built from the fork."
-          files: out/noor-quran-debug.apk
+          tag_name: rawah-bundled-${{ github.run_number }}
+          name: Rawah bundled ${{ github.run_number }}
+          body: "Debug APK with the mushaf pages bundled inside."
+          files: out/rawah-bundled.apk
