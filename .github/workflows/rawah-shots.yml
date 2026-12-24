@@ -59,3 +59,7 @@ jobs:
             adb exec-out screencap -p > shots/07-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rawah-shots
+          path: shots
