@@ -30,6 +30,15 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
+            # قطع الشبكة تماماً قبل التشغيل: إثبات إن التطبيق يشتغل أوفلاين
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            adb shell cmd connectivity airplane-mode enable || true
+            adb shell settings put global airplane_mode_on 1 || true
+            adb shell settings put global wifi_on 0 || true
+            adb shell settings put global mobile_data 0 || true
+            sleep 5
+            (adb shell ping -c 1 -W 3 8.8.8.8 && echo NETWORK_STILL_UP) || echo NETWORK_OFF_CONFIRMED
             adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
             sleep 40
             adb exec-out screencap -p > shots/00-picker.png
