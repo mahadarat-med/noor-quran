@@ -232,7 +232,7 @@
 
   <string name="downloadTabletPrompt">أضفنا صوراً أوضح للشاشات الكبيرة. هل تريد تنزيلها الآن؟</string>
   <string name="menu_sort_group_by_tags">رتب حسب التصنيفات</string>
-  <string name="about_description">هذا التطبيق مجاني. لا تنسونا من صالح دعائكم.</string>
+  <string name="about_description">رواح تطبيق قرآن مجاني. مبني على تطبيق Quran for Android مفتوح المصدر (quran.com) بترخيص GPLv3، وقد عدّلنا فيه وأضفنا إليه. الكود المصدري متاح للجميع.</string>
   <string name="about_data_sources">مصادر المعلومات</string>
   <string name="about_images">الصور</string>
   <string name="about_madani_images">صور صفحات القرآن الموجودة بالتطبيق مصدرها مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة</string>
@@ -363,4 +363,7 @@
   <string name="prefs_export_csv_title">تصدير CSV</string>
   <string name="prefs_export_csv_summary">تصدير نسخة من المحفوظات والتصنيفات بصيغة CSV</string>
   <string name="post_notification_permission">هل تسمح لرواح بإظهار الإشعارات؟ تُستخدم فقط لعرض حالة التنزيل أو التنبيه عند تحديث ملفات الصوت تلقائياً.</string>
+  <string name="rawah_source_title">المصدر والترخيص (GPLv3)</string>
+  <string name="rawah_source_summary">رواح مبني على Quran for Android — اضغط لعرض الكود المصدري</string>
+  <string name="rawah_source_url" translatable="false">https://github.com/mahadarat-med/noor-quran</string>
 </resources>

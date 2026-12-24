@@ -41,7 +41,7 @@
   <string name="please_wait">Please wait…</string>
 
   <!-- about -->
-  <string name="about_description">Quran for Android is a free Quran application. Please do not forget the contributors in your prayers.</string>
+  <string name="about_description">Rawah is a free Quran app. It is built on the open-source Quran for Android (quran.com) under the GPLv3 licence, with our modifications. The modified source is published for everyone.</string>
   <string name="about_data_sources">Data Sources</string>
   <string name="about_images">Images</string>
   <string name="about_madani_images">The Quran images are based on the fonts from the King Fahd Quran Printing Complex</string>
@@ -448,4 +448,7 @@
   <string name="notification_channel_audio">Quran Recitation</string>
   <string name="tag_save_error">Unable to rename this collection. It may no longer be available.</string>
   <string name="search_key">Press the search key to look up a verse</string>
+  <string name="rawah_source_title">Source and licence (GPLv3)</string>
+  <string name="rawah_source_summary">Rawah is based on Quran for Android — tap to view the source code</string>
+  <string name="rawah_source_url" translatable="false">https://github.com/mahadarat-med/noor-quran</string>
 </resources>
