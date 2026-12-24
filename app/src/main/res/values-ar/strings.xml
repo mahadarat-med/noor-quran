@@ -232,7 +232,7 @@
 
   <string name="downloadTabletPrompt">أضفنا صوراً أوضح للشاشات الكبيرة. هل تريد تنزيلها الآن؟</string>
   <string name="menu_sort_group_by_tags">رتب حسب التصنيفات</string>
-  <string name="about_description">رواح تطبيق قرآن مجاني. مبني على تطبيق Quran for Android مفتوح المصدر (quran.com) بترخيص GPLv3، وقد عدّلنا فيه وأضفنا إليه. الكود المصدري متاح للجميع.</string>
+  <string name="about_description">(رواح) تطبيق قرآن مجاني. مبني على تطبيق Quran for Android مفتوح المصدر (quran.com) بترخيص GPLv3، وقد عدّلنا فيه وأضفنا إليه. الكود المصدري متاح للجميع.</string>
   <string name="about_data_sources">مصادر المعلومات</string>
   <string name="about_images">الصور</string>
   <string name="about_madani_images">صور صفحات القرآن الموجودة بالتطبيق مصدرها مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة</string>
