@@ -96,13 +96,18 @@ jobs:
             adb exec-out screencap -p > shots/01-first-run.png
             python3 scripts/tap.py "لا" || adb shell input keyevent 4
             sleep 12
-            adb exec-out screencap -p > shots/02-reading.png
+            adb exec-out screencap -p > shots/02-index.png
+            python3 scripts/tap.py "More options" || true
+            sleep 4
+            adb exec-out screencap -p > shots/03-menu.png
             python3 scripts/tap.py "الإعدادات" || true
             sleep 8
-            adb exec-out screencap -p > shots/03-settings.png
-            python3 scripts/tap.py "الفهرس" || true
-            sleep 8
-            adb exec-out screencap -p > shots/04-index.png
+            adb exec-out screencap -p > shots/04-settings.png
+            adb shell input keyevent 4 || true
+            sleep 3
+            adb shell am start -a android.intent.action.VIEW -d "quran://sura/2" || true
+            sleep 12
+            adb exec-out screencap -p > shots/05-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
