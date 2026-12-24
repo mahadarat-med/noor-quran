@@ -30,35 +30,32 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
-            adb shell pm list packages | grep rawah
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity || adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
-            sleep 40
-            adb shell dumpsys window | grep -E 'mCurrentFocus' | head -2
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
+            sleep 35
+            adb exec-out screencap -p > shots/00-picker.png
+            python3 scripts/tap.py "نورين محمد صديق" || true
+            sleep 12
             adb exec-out screencap -p > shots/01-home.png
             python3 scripts/tap.py "الفهرس" || true
             sleep 8
             adb exec-out screencap -p > shots/02-index.png
             python3 scripts/tap.py "الاستماع" || true
             sleep 8
-            adb exec-out screencap -p > shots/03-reciter-list.png
-            python3 scripts/tap.py "نورين محمد صديق" || true
-            sleep 8
-            adb exec-out screencap -p > shots/04-reciter-page.png
-            adb shell input keyevent 4 || true
-            sleep 3
+            adb exec-out screencap -p > shots/03-listen.png
             python3 scripts/tap.py "المحفوظات" || true
             sleep 8
-            adb exec-out screencap -p > shots/05-bookmarks.png
+            adb exec-out screencap -p > shots/04-bookmarks.png
             python3 scripts/tap.py "المواقيت" || true
             sleep 8
-            adb exec-out screencap -p > shots/06-prayer.png
+            adb exec-out screencap -p > shots/05-prayer.png
             python3 scripts/tap.py "الرئيسية" || true
             sleep 5
             python3 scripts/tap.py "واصل القراءة" || true
             sleep 10
-            adb exec-out screencap -p > shots/07-reading.png
+            adb exec-out screencap -p > shots/06-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
+
       - uses: actions/upload-artifact@v4
         with:
           name: rawah-shots
