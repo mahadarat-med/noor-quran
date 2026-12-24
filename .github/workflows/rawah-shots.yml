@@ -36,15 +36,13 @@ jobs:
             find_text() { dump_ui; grep -o '<node[^>]*>' /tmp/ui.xml | grep "text=\"[^\"]*$1" | head -1; }
             center_of() { sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/' | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'; }
             tap_text() {
-              local n c
-              n=$(find_text "$1")
-              if [ -n "$n" ]; then c=$(echo "$n" | center_of); echo "TAP_TEXT $1 -> $c"; adb shell input tap $c; return 0; fi
+              N=$(find_text "$1")
+              if [ -n "$N" ]; then C=$(echo "$N" | center_of); echo "TAP_TEXT $1 -> $C"; adb shell input tap $C; return 0; fi
               echo "TEXT_NOT_FOUND $1"; return 1
             }
             tap_text_at_x() {
-              local n c
-              n=$(find_text "$1")
-              if [ -n "$n" ]; then c=$(echo "$n" | center_of); set -- $c $2; echo "TAP_Y $1 -> $2 $3"; adb shell input tap $3 $2; return 0; fi
+              N=$(find_text "$1")
+              if [ -n "$N" ]; then C=$(echo "$N" | center_of); Y=$(echo $C | cut -d' ' -f2); echo "TAP_Y $1 -> $2 $Y"; adb shell input tap "$2" "$Y"; return 0; fi
               echo "TEXT_NOT_FOUND $1"; return 1
             }
 
