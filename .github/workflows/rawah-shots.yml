@@ -31,28 +31,25 @@ jobs:
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
             adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
-            sleep 35
+            sleep 40
             adb exec-out screencap -p > shots/00-picker.png
-            python3 scripts/tap.py "نورين محمد صديق" || true
+            adb shell input tap 810 1661
             sleep 12
             adb exec-out screencap -p > shots/01-home.png
-            python3 scripts/tap.py "الفهرس" || true
+            adb shell input tap 675 2077
             sleep 8
             adb exec-out screencap -p > shots/02-index.png
-            python3 scripts/tap.py "الاستماع" || true
-            sleep 8
-            adb exec-out screencap -p > shots/03-listen.png
-            python3 scripts/tap.py "المحفوظات" || true
+            adb shell input tap 600 872
+            sleep 12
+            adb exec-out screencap -p > shots/03-reading.png
+            adb shell input keyevent 4
+            sleep 4
+            adb shell input tap 125 2077
             sleep 8
             adb exec-out screencap -p > shots/04-bookmarks.png
-            python3 scripts/tap.py "المواقيت" || true
+            adb shell input tap 395 2077
             sleep 8
             adb exec-out screencap -p > shots/05-prayer.png
-            python3 scripts/tap.py "الرئيسية" || true
-            sleep 5
-            python3 scripts/tap.py "سورة الفاتحة" || python3 scripts/tap.py "واصل القراءة" || true
-            sleep 10
-            adb exec-out screencap -p > shots/06-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
