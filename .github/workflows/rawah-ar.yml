@@ -91,7 +91,7 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r out/rawah-ar.apk
-            adb shell monkey -p com.quran.labs.androidquran -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
             sleep 35
             adb exec-out screencap -p > shots/01-first-run.png
             python3 scripts/tap.py "لا" || adb shell input keyevent 4
