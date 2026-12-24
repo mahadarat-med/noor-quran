@@ -26,10 +26,19 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Generate throwaway build keystore
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore /tmp/ci.jks -alias ci -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass cirawahpass -keypass cirawahpass \
+            -dname "CN=Rawah CI, OU=Rawah, O=Rawah, L=Khartoum, C=SD"
+
+      - name: Build release APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleMadaniDebug --stacktrace
+          ./gradlew assembleMadaniRelease --stacktrace -PdisableFirebase \
+            -PSTORE_FILE=/tmp/ci.jks -PSTORE_PASSWORD=cirawahpass \
+            -PKEY_ALIAS=ci -PKEY_PASSWORD=cirawahpass
 
       - name: Collect APK
         run: |
