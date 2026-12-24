@@ -89,25 +89,29 @@ jobs:
             set -e
             mkdir -p shots
             adb wait-for-device
+            adb root || true
+            sleep 3
+            adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r out/rawah-ar.apk
             adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
             sleep 35
             adb exec-out screencap -p > shots/01-first-run.png
             python3 scripts/tap.py "لا" || adb shell input keyevent 4
-            sleep 12
+            sleep 10
             adb exec-out screencap -p > shots/02-index.png
-            python3 scripts/tap.py "More options" || true
-            sleep 4
-            adb exec-out screencap -p > shots/03-menu.png
-            python3 scripts/tap.py "الإعدادات" || true
+            adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.QuranPreferenceActivity || true
             sleep 8
-            adb exec-out screencap -p > shots/04-settings.png
-            adb shell input keyevent 4 || true
-            sleep 3
+            adb exec-out screencap -p > shots/03-settings.png
+            adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.ui.BookmarkListActivity || true
+            sleep 8
+            adb exec-out screencap -p > shots/04-bookmarks.png
+            adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.AboutUsActivity || true
+            sleep 6
+            adb exec-out screencap -p > shots/05-about.png
             adb shell am start -a android.intent.action.VIEW -d "quran://sura/2" || true
             sleep 12
-            adb exec-out screencap -p > shots/05-reading.png
+            adb exec-out screencap -p > shots/06-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
