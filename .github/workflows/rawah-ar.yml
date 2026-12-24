@@ -6,6 +6,7 @@ on:
     branches: [ main ]
     paths:
       - 'app/src/main/res/values-ar/**'
+      - 'app/src/main/res/values/**'
       - '.github/workflows/rawah-ar.yml'
 
 permissions:
@@ -25,15 +26,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Bundle mushaf pages
-        run: |
-          set -e
-          curl -sL -o /tmp/images.zip https://quran.app/data/images_1024.zip
-          ls -l /tmp/images.zip
-          mkdir -p app/src/main/assets/pages
-          unzip -q -j /tmp/images.zip -d app/src/main/assets/pages
-          ls app/src/main/assets/pages | wc -l
-
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
@@ -42,8 +34,13 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p out
-          find app/build/outputs/apk -name "*.apk" -print -exec cp {} out/rawah-ar.apk \;
+          find app/build/outputs/apk -name "*.apk" -exec cp {} out/rawah-ar.apk \;
           ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rawah-ar-apk
+          path: out/rawah-ar.apk
 
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
@@ -52,3 +49,57 @@ jobs:
           name: Rawah Arabic ${{ github.run_number }}
           body: "Arabic-first APK."
           files: out/rawah-ar.apk
+
+  screenshots:
+    name: Screenshots on emulator
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rawah-ar-apk
+          path: out
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run emulator and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            set -e
+            adb install -r out/rawah-ar.apk
+            mkdir -p shots
+            adb shell am start -n com.quran.labs.androidquran.debug/com.quran.labs.androidquran.ui.PagerActivity
+            sleep 25
+            adb exec-out screencap -p > shots/01-first-run.png
+            adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml shots/ui.xml || true
+            adb shell input keyevent 4 || true
+            sleep 3
+            adb shell am start -n com.quran.labs.androidquran.debug/com.quran.labs.androidquran.ui.QuranActivity || true
+            sleep 6
+            adb exec-out screencap -p > shots/02-index.png
+            adb shell am start -n com.quran.labs.androidquran.debug/com.quran.labs.androidquran.QuranPreferenceActivity || true
+            sleep 5
+            adb exec-out screencap -p > shots/03-settings.png
+            adb shell am start -n com.quran.labs.androidquran.debug/com.quran.labs.androidquran.ui.BookmarkListActivity || true
+            sleep 5
+            adb exec-out screencap -p > shots/04-bookmarks.png
+            adb shell am start -n com.quran.labs.androidquran.debug/com.quran.labs.androidquran.ui.PagerActivity || true
+            sleep 8
+            adb exec-out screencap -p > shots/05-reading.png
+            ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rawah-shots
+          path: shots
