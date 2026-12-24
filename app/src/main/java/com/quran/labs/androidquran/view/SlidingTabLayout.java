@@ -197,7 +197,12 @@ public class SlidingTabLayout extends HorizontalScrollView {
     textView.setAllCaps(true);
 
     int padding = mTabPadding;
-    textView.setPadding(padding, padding, padding, padding);
+    // Rawah: the app font has taller glyphs than the default bold face, so give the
+    // tab labels room above and below instead of clipping their tops.
+    final int verticalPadding = padding + (int) (6 * getResources().getDisplayMetrics().density);
+    textView.setIncludeFontPadding(true);
+    textView.setPadding(padding, verticalPadding, padding, verticalPadding);
+    textView.setMinHeight((int) (48 * getResources().getDisplayMetrics().density));
 
     return textView;
   }
