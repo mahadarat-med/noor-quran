@@ -21,32 +21,41 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            set -e
+            set -x
             mkdir -p shots
             curl -sL -o /tmp/rawah.apk https://rawah.pages.dev/rawah.apk
             adb wait-for-device
+            adb root || true
+            sleep 3
+            adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
-            adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
-            sleep 45
+            adb shell pm list packages | grep rawah
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity || adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
+            sleep 40
+            adb shell dumpsys window | grep -E 'mCurrentFocus' | head -2
             adb exec-out screencap -p > shots/01-home.png
             python3 scripts/tap.py "الفهرس" || true
-            sleep 10
+            sleep 8
             adb exec-out screencap -p > shots/02-index.png
-            python3 scripts/tap.py "المواقيت" || true
-            sleep 8
-            adb exec-out screencap -p > shots/03-prayer.png
-            python3 scripts/tap.py "المحفوظات" || true
-            sleep 8
-            adb exec-out screencap -p > shots/04-bookmarks.png
-            python3 scripts/tap.py "الرئيسية" || true
-            sleep 6
             python3 scripts/tap.py "الاستماع" || true
             sleep 8
-            adb exec-out screencap -p > shots/05-reciter.png
+            adb exec-out screencap -p > shots/03-reciter-list.png
+            python3 scripts/tap.py "نورين محمد صديق" || true
+            sleep 8
+            adb exec-out screencap -p > shots/04-reciter-page.png
+            adb shell input keyevent 4 || true
+            sleep 3
+            python3 scripts/tap.py "المحفوظات" || true
+            sleep 8
+            adb exec-out screencap -p > shots/05-bookmarks.png
+            python3 scripts/tap.py "المواقيت" || true
+            sleep 8
+            adb exec-out screencap -p > shots/06-prayer.png
+            python3 scripts/tap.py "الرئيسية" || true
+            sleep 5
+            python3 scripts/tap.py "واصل القراءة" || true
+            sleep 10
+            adb exec-out screencap -p > shots/07-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rawah-shots
-          path: shots
