@@ -9,8 +9,9 @@ object ThemeUtil {
     val mappedTheme = when (theme) {
       Constants.THEME_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
       Constants.THEME_DARK -> AppCompatDelegate.MODE_NIGHT_YES
-      Constants.THEME_DEFAULT -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-      else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+      // Rawah: the app ships dark. "Follow system" now means dark as well.
+      Constants.THEME_DEFAULT -> AppCompatDelegate.MODE_NIGHT_YES
+      else -> AppCompatDelegate.MODE_NIGHT_YES
     }
     AppCompatDelegate.setDefaultNightMode(mappedTheme)
   }
