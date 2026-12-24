@@ -79,33 +79,31 @@ jobs:
       - name: Run emulator and capture
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          target: google_apis
+          api-level: 29
+          target: default
           arch: x86_64
-          profile: pixel_5
+          profile: pixel_2
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            set -e
-            adb install -r out/rawah-ar.apk
+            set -x
             mkdir -p shots
+            adb wait-for-device
+            adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+            adb install -r out/rawah-ar.apk
+            adb shell pm list packages | grep quran
             adb shell monkey -p com.quran.labs.androidquran -c android.intent.category.LAUNCHER 1
-            sleep 30
+            sleep 40
+            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -3
             adb exec-out screencap -p > shots/01-first-run.png
-            adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml shots/ui.xml || true
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml shots/ui-first.xml >/dev/null 2>&1
+            adb logcat -d > shots/logcat.txt || true
             adb shell input keyevent 4 || true
-            sleep 3
+            sleep 5
             adb shell monkey -p com.quran.labs.androidquran -c android.intent.category.LAUNCHER 1
-            sleep 8
-            adb exec-out screencap -p > shots/02-index.png
-            adb shell am start -n com.quran.labs.androidquran/com.quran.labs.androidquran.QuranPreferenceActivity || true
-            sleep 5
-            adb exec-out screencap -p > shots/03-settings.png
-            adb shell am start -n com.quran.labs.androidquran/com.quran.labs.androidquran.ui.BookmarkListActivity || true
-            sleep 5
-            adb exec-out screencap -p > shots/04-bookmarks.png
-            adb shell am start -n com.quran.labs.androidquran/com.quran.labs.androidquran.ui.PagerActivity || true
-            sleep 8
-            adb exec-out screencap -p > shots/05-reading.png
+            sleep 15
+            adb exec-out screencap -p > shots/02-main.png
+            adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1 && adb pull /sdcard/ui2.xml shots/ui-main.xml >/dev/null 2>&1
             ls -la shots
 
       - uses: actions/upload-artifact@v4
