@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Build signed Arabic APK
+    name: Build Arabic APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,19 +34,10 @@ jobs:
           unzip -q -j /tmp/images.zip -d app/src/main/assets/pages
           ls app/src/main/assets/pages | wc -l
 
-      - name: Generate throwaway build keystore
-        run: |
-          set -e
-          keytool -genkeypair -v -keystore /tmp/ci.jks -alias ci -keyalg RSA -keysize 2048 \
-            -validity 10000 -storepass cirawahpass -keypass cirawahpass \
-            -dname "CN=Rawah CI, OU=Rawah, O=Rawah, L=Khartoum, C=SD"
-
-      - name: Build release APK
+      - name: Build debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleMadaniRelease --stacktrace \
-            -PSTORE_FILE=/tmp/ci.jks -PSTORE_PASSWORD=cirawahpass \
-            -PKEY_ALIAS=ci -PKEY_PASSWORD=cirawahpass
+          ./gradlew assembleMadaniDebug --stacktrace
 
       - name: Collect APK
         run: |
@@ -59,5 +50,5 @@ jobs:
         with:
           tag_name: rawah-ar-${{ github.run_number }}
           name: Rawah Arabic ${{ github.run_number }}
-          body: "Arabic-first signed APK."
+          body: "Arabic-first APK."
           files: out/rawah-ar.apk
