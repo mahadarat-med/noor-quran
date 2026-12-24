@@ -1,0 +1,63 @@
+name: Rawah Arabic APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/src/main/res/values-ar/**'
+      - '.github/workflows/rawah-ar.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build signed Arabic APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version-file: .github/workflows/.java-version
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Bundle mushaf pages
+        run: |
+          set -e
+          curl -sL -o /tmp/images.zip https://quran.app/data/images_1024.zip
+          ls -l /tmp/images.zip
+          mkdir -p app/src/main/assets/pages
+          unzip -q -j /tmp/images.zip -d app/src/main/assets/pages
+          ls app/src/main/assets/pages | wc -l
+
+      - name: Generate throwaway build keystore
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore /tmp/ci.jks -alias ci -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass cirawahpass -keypass cirawahpass \
+            -dname "CN=Rawah CI, OU=Rawah, O=Rawah, L=Khartoum, C=SD"
+
+      - name: Build release APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleMadaniRelease --stacktrace \
+            -PSTORE_FILE=/tmp/ci.jks -PSTORE_PASSWORD=cirawahpass \
+            -PKEY_ALIAS=ci -PKEY_PASSWORD=cirawahpass
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          find app/build/outputs/apk -name "*.apk" -print -exec cp {} out/rawah-ar.apk \;
+          ls -la out
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rawah-ar-${{ github.run_number }}
+          name: Rawah Arabic ${{ github.run_number }}
+          body: "Arabic-first signed APK."
+          files: out/rawah-ar.apk

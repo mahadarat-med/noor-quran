@@ -1,6 +1,8 @@
 package com.quran.labs.androidquran
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.os.UserManagerCompat
 import androidx.work.Configuration
 import androidx.work.WorkManager
@@ -39,6 +41,12 @@ open class QuranApplication : Application(), QuranApplicationComponentProvider, 
 
   override fun onCreate() {
     super.onCreate()
+    // Rawah: ship Arabic as the app's default language. The user can still switch
+    // language from Settings, which stores its own choice and is left untouched here.
+    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+    if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+      AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar"))
+    }
     setupTimber()
     applicationComponent = initializeInjector()
     applicationComponent.inject(this)

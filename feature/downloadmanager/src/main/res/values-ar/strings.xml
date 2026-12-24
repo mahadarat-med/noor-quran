@@ -28,4 +28,20 @@
   <string name="download_progress">تم تحميل %1$s / %2$s</string>
   <string name="download_sura_progress">جاري التحميل من سورة %3$d - %1$s / %2$s</string>
   <string name="download_sura_ayah_progress">جاري تحميل السورة %1$d الآية %2$d</string>
+  <plurals name="audio_manager_delete_surah_success">
+    <item quantity="one">تم حذف السورة</item>
+    <item quantity="two">تم حذف سورتين</item>
+    <item quantity="few">تم حذف %1$d سور</item>
+    <item quantity="many">تم حذف %1$d سورة</item>
+    <item quantity="other">تم حذف %1$d سورة</item>
+  </plurals>
+  <plurals name="audio_manager_delete_surah_error">
+    <item quantity="one">حدث خطأ أثناء حذف السورة</item>
+    <item quantity="two">حدث خطأ أثناء حذف سورتين</item>
+    <item quantity="few">حدث خطأ أثناء حذف %1$d سور</item>
+    <item quantity="many">حدث خطأ أثناء حذف %1$d سورة</item>
+    <item quantity="other">حدث خطأ أثناء حذف %1$d سورة</item>
+  </plurals>
+  <string name="audio_manager_post_notifications_permission_title">هل تسمح بإظهار الإشعارات؟</string>
+  <string name="audio_manager_post_notifications_permission_description">تُستخدم فقط لعرض حالة التنزيل أو التنبيه عند تحديث ملفات الصوت تلقائياً.</string>
 </resources>

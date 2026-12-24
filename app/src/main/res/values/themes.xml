@@ -2,6 +2,9 @@
 <resources>
 
   <style name="Quran" parent="Theme.AppCompat">
+    <item name="android:fontFamily">@font/rawah_cairo</item>
+    <item name="fontFamily">@font/rawah_cairo</item>
+    <item name="android:windowBackground">@color/surface</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="spinnerStyle">?attr/actionDropDownStyle</item>
@@ -10,6 +13,8 @@
   </style>
 
   <style name="QuranToolBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="android:fontFamily">@font/rawah_cairo</item>
+    <item name="fontFamily">@font/rawah_cairo</item>
     <item name="android:windowBackground">@color/surface</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
@@ -20,6 +25,8 @@
   </style>
 
   <style name="QuranToolBarDayNight" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="android:fontFamily">@font/rawah_cairo</item>
+    <item name="fontFamily">@font/rawah_cairo</item>
     <item name="android:windowBackground">@color/surface</item>
     <item name="actionModeBackground">@color/toolbar</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
@@ -45,6 +52,8 @@
   </style>
 
   <style name="QuranDialog" parent="Theme.AppCompat.DayNight.Dialog">
+    <item name="android:fontFamily">@font/rawah_cairo</item>
+    <item name="fontFamily">@font/rawah_cairo</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
   </style>

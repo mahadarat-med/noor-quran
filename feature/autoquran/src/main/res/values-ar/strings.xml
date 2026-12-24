@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="quran_sura_title">سورة %1$s</string>
+  <string name="autoquran_qaris_title">القراء</string>
+  <string name="autoquran_recently_played_title">استُمع إليه حديثاً</string>
+  <string name="autoquran_no_matching_recording">لا توجد تلاوة مطابقة</string>
+</resources>

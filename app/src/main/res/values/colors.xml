@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="toolbar">@color/surface</color>
-  <color name="toolbar_text">#ff44464e</color>
-  <color name="toolbar_icon_tint">#ff44464e</color>
-  <color name="toolbar_secondary_text">#ff44464e</color>
+  <color name="toolbar">#ff0E1A1D</color>
+  <color name="toolbar_text">#ffe9f2f0</color>
+  <color name="toolbar_icon_tint">#ff3ed0a3</color>
+  <color name="toolbar_secondary_text">#ff8fa79c</color>
 
-  <color name="surface">#fffaf8f7</color>
-  <color name="accent_navy_gold">#ff1f6fb2</color>
-  <color name="secondary_dark_background">#ffffffff</color>
-  <color name="header_background">#dee2e6</color>
-  <color name="header_text_color">@color/sura_number_color</color>
-  <color name="ripple_dark">#1f000000</color>
-  <color name="title_color">#212529</color>
-  <color name="sura_number_color">#ff212529</color>
-  <color name="sura_details_color">#ff6c757d</color>
+  <color name="surface">#ff080D12</color>
+  <color name="accent_navy_gold">#ff3ed0a3</color>
+  <color name="secondary_dark_background">#ff102326</color>
+  <color name="header_background">#ff102326</color>
+  <color name="header_text_color">#ffc9a227</color>
+  <color name="ripple_dark">#333ed0a3</color>
+  <color name="title_color">#ffe9f2f0</color>
+  <color name="sura_number_color">#ffc9a227</color>
+  <color name="sura_details_color">#ff8fa79c</color>
   <color name="nav_status_bar_colors">#ff424242</color>
   <color name="transparent_actionbar_color">#AA000000</color>
-  <color name="panel_background_color">@color/toolbar</color>
+  <color name="panel_background_color">#ff0E1A1D</color>
   <color name="translation_hdr_color">#ff777777</color>
   <color name="translation_sura_header">#fff1ecd8</color>
   <color name="translation_sura_header_sepia">#ffefddbe</color>
   <color name="translation_sura_header_night">#ff424242</color>
-  <color name="translation_verse_text_color">#ff858383</color>
+  <color name="translation_verse_text_color">#ffd7e4e0</color>
   <color name="translation_verse_background_color">#0d000000</color>
   <color name="translation_verse_background_night_color">#ff333333</color>
-  <color name="translation_text_color">#ff444444</color>
+  <color name="translation_text_color">#ffe9f2f0</color>
   <color name="translation_footnote_color">#ff999999</color>
   <color name="translation_divider_color">#17000000</color>
 
@@ -44,7 +44,7 @@
   <color name="ayah_bookmark_color">#ff2e7d32</color>
   <color name="download_button_background">#ffe8f4f8</color>
 
-  <color name="icon_tint">#ff212529</color>
+  <color name="icon_tint">#ff3ed0a3</color>
   <color name="indicator_color">@color/accent_color</color>
   
   
@@ -69,7 +69,7 @@
   <color name="unhighlighted_bookmark_color">#ff546e7a</color>
   <!-- reading bookmarks -->
 
-  <color name="default_text">#ff000000</color>
+  <color name="default_text">#ffe9f2f0</color>
 
   <color name="text_primary">#ff212121</color>
   <color name="disabled_color">#ffbdbdbd</color>

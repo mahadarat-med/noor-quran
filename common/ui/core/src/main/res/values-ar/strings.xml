@@ -35,4 +35,5 @@
   <string name="reading_bookmark_teal">أزرق مخضر</string>
   <string name="reading_bookmark_orange">برتقالي</string>
   <string name="reading_bookmark_red">أحمر</string>
+  <string name="old_page_bookmarks">محفوظات الصفحات القديمة</string>
 </resources>
