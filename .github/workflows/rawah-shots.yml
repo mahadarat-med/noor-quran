@@ -1,0 +1,52 @@
+name: Rawah screenshots
+on: workflow_dispatch
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -e
+            mkdir -p shots
+            curl -sL -o /tmp/rawah.apk https://rawah.pages.dev/rawah.apk
+            adb wait-for-device
+            adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+            adb install -r /tmp/rawah.apk
+            adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
+            sleep 45
+            adb exec-out screencap -p > shots/01-home.png
+            python3 scripts/tap.py "الفهرس" || true
+            sleep 10
+            adb exec-out screencap -p > shots/02-index.png
+            python3 scripts/tap.py "المواقيت" || true
+            sleep 8
+            adb exec-out screencap -p > shots/03-prayer.png
+            python3 scripts/tap.py "المحفوظات" || true
+            sleep 8
+            adb exec-out screencap -p > shots/04-bookmarks.png
+            python3 scripts/tap.py "الرئيسية" || true
+            sleep 6
+            python3 scripts/tap.py "الاستماع" || true
+            sleep 8
+            adb exec-out screencap -p > shots/05-reciter.png
+            adb logcat -d > shots/logcat.txt || true
+            ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rawah-shots
+          path: shots
