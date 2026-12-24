@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="toolbar">#ff0E1A1D</color>
-  <color name="toolbar_text">#ffe9f2f0</color>
-  <color name="toolbar_icon_tint">#ff3ed0a3</color>
-  <color name="accent_navy_gold">#ff3ed0a3</color>
-  <color name="header_background">#ff102326</color>
-  <color name="header_text_color">#ffc9a227</color>
-  <color name="sura_number_color">#ffc9a227</color>
-  <color name="surface">#ff080D12</color>
+  <color name="toolbar">#ff0A1416</color>
+  <color name="toolbar_text">#ffE9F2F0</color>
+  <color name="toolbar_icon_tint">#ff3ED0A3</color>
+  <color name="accent_navy_gold">#ff3ED0A3</color>
+  <color name="header_background">#ff0A1416</color>
+  <color name="header_text_color">#ffC79A5C</color>
+  <color name="sura_number_color">#ffC79A5C</color>
+  <color name="surface">#ff0A1416</color>
   <color name="secondary_dark_background">#ff102326</color>
   <color name="ripple_dark">#333ed0a3</color>
-  <color name="title_color">#ffe9f2f0</color>
-  <color name="sura_details_color">#ff8fa79c</color>
-  <color name="toolbar_secondary_text">#ff8fa79c</color>
-  <color name="panel_background_color">#ff0E1A1D</color>
-  <color name="icon_tint">#ff3ed0a3</color>
+  <color name="title_color">#ffE9F2F0</color>
+  <color name="sura_details_color">#ff93A5AC</color>
+  <color name="toolbar_secondary_text">#ff93A5AC</color>
+  <color name="panel_background_color">#ff0D1B1E</color>
+  <color name="icon_tint">#ff3ED0A3</color>
   <color name="download_button_background">#ff556f79</color>
 
   <color name="ayah_bookmark_color">#ff81c784</color>
@@ -26,10 +26,17 @@
   <color name="highlight_list_purple">#ffba68c8</color>
   <color name="unhighlighted_bookmark_color">#ff90a4ae</color>
 
-  <color name="default_text">#ffe9f2f0</color>
+  <color name="default_text">#ffE9F2F0</color>
 
   <color name="text_primary">#ffffffff</color>
   <color name="text_hint_color">#80ffffff</color>
   <color name="translation_text_color">#ffe9f2f0</color>
   <color name="translation_verse_text_color">#ffd7e4e0</color>
+  <color name="card_surface">#ff102326</color>
+  <color name="soft_surface">#ff0D1B1E</color>
+  <color name="line_color">#ff1B3336</color>
+  <color name="accent_color">#ff3ED0A3</color>
+  <color name="rawah_gold">#ffC79A5C</color>
+  <color name="rawah_muted">#ff93A5AC</color>
+  <color name="rawah_accent">#ff3ED0A3</color>
 </resources>

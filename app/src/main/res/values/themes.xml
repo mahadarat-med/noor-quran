@@ -43,6 +43,12 @@
     <item name="android:tint">@color/icon_tint</item>
   </style>
 
+  <style name="RawahToolbar" parent="Widget.AppCompat.Toolbar">
+    <item name="android:background">@color/surface</item>
+    <item name="titleTextColor">@color/rawah_accent</item>
+    <item name="subtitleTextColor">@color/rawah_muted</item>
+  </style>
+
   <style name="QuranToolBar.Overlay">
     <item name="windowActionBarOverlay">true</item>
     <item name="android:statusBarColor">@color/toolbar</item>

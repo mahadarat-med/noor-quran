@@ -14,8 +14,10 @@
 
   <style name="ToolbarStyle" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
     <item name="iconTint">@color/toolbar_icon_tint</item>
-    <item name="android:textColorPrimary">@color/toolbar_text</item>
+    <item name="android:textColorPrimary">@color/rawah_accent</item>
     <item name="android:textColorSecondary">@color/toolbar_secondary_text</item>
+    <item name="colorControlNormal">@color/toolbar_icon_tint</item>
+    <item name="actionMenuTextColor">@color/toolbar_icon_tint</item>
   </style>
 
   <style name="ToolbarTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title" />
@@ -25,6 +27,13 @@
   <style name="NotificationText" parent="android:TextAppearance.StatusBar.EventContent" />
 
   <style name="NotificationTitle" parent="android:TextAppearance.StatusBar.EventContent.Title" />
+
+  <style name="RawahTabText">
+    <item name="android:textSize">13sp</item>
+    <item name="android:fontFamily">@font/rawah_cairo</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0</item>
+  </style>
 
   <style name="QuranDialogTheme" parent="Theme.AppCompat.DayNight.Dialog.Alert">
     <item name="colorAccent">?attr/quranAccent</item>

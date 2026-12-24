@@ -97,21 +97,18 @@ jobs:
             adb shell monkey -p app.rawah.quran -c android.intent.category.LAUNCHER 1
             sleep 35
             adb exec-out screencap -p > shots/01-first-run.png
-            python3 scripts/tap.py "لا" || adb shell input keyevent 4
-            sleep 10
-            adb exec-out screencap -p > shots/02-index.png
+            python3 scripts/tap.py "نعم" || true
+            sleep 170
+            adb exec-out screencap -p > shots/02-reading.png
+            adb shell input keyevent 4 || true
+            sleep 6
+            adb exec-out screencap -p > shots/03-index.png
             adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.QuranPreferenceActivity || true
             sleep 8
-            adb exec-out screencap -p > shots/03-settings.png
-            adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.ui.BookmarkListActivity || true
-            sleep 8
-            adb exec-out screencap -p > shots/04-bookmarks.png
+            adb exec-out screencap -p > shots/04-settings.png
             adb shell am start -n app.rawah.quran/com.quran.labs.androidquran.AboutUsActivity || true
             sleep 6
             adb exec-out screencap -p > shots/05-about.png
-            adb shell am start -a android.intent.action.VIEW -d "quran://sura/2" || true
-            sleep 12
-            adb exec-out screencap -p > shots/06-reading.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
