@@ -88,22 +88,34 @@ jobs:
           script: |
             set -x
             mkdir -p shots
+            cat > tap.py <<'PYEOF'
+            import re,subprocess,sys
+            want=sys.argv[1]
+            subprocess.run(['adb','shell','uiautomator','dump','/sdcard/ui.xml'],capture_output=True)
+            xml=subprocess.run(['adb','shell','cat','/sdcard/ui.xml'],capture_output=True,text=True).stdout
+            m=re.search(r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%re.escape(want), xml)
+            if not m:
+                m=re.search(r'content-desc="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%re.escape(want), xml)
+            if not m:
+                print('NOTFOUND',want); sys.exit(1)
+            x=(int(m.group(1))+int(m.group(3)))//2; y=(int(m.group(2))+int(m.group(4)))//2
+            print('TAP',want,x,y)
+            subprocess.run(['adb','shell','input','tap',str(x),str(y)])
+            PYEOF
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r out/rawah-ar.apk
-            adb shell pm list packages | grep quran
             adb shell monkey -p com.quran.labs.androidquran -c android.intent.category.LAUNCHER 1
-            sleep 40
-            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -3
+            sleep 35
             adb exec-out screencap -p > shots/01-first-run.png
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml shots/ui-first.xml >/dev/null 2>&1
+            adb pull /sdcard/ui.xml shots/ui-first.xml >/dev/null 2>&1 || true
+            python3 tap.py "لا" || adb shell input keyevent 4
+            sleep 12
+            adb exec-out screencap -p > shots/02-reading.png
+            python3 tap.py "الإعدادات" || true
+            sleep 8
+            adb exec-out screencap -p > shots/03-settings.png
             adb logcat -d > shots/logcat.txt || true
-            adb shell input keyevent 4 || true
-            sleep 5
-            adb shell monkey -p com.quran.labs.androidquran -c android.intent.category.LAUNCHER 1
-            sleep 15
-            adb exec-out screencap -p > shots/02-main.png
-            adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1 && adb pull /sdcard/ui2.xml shots/ui-main.xml >/dev/null 2>&1
             ls -la shots
 
       - uses: actions/upload-artifact@v4
