@@ -30,35 +30,81 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
-            # قطع الشبكة تماماً قبل التشغيل: إثبات إن التطبيق يشتغل أوفلاين
+            URL="https://rawah.local/assets/www/index.html?app=1"
+
+            dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true; }
+            tap_text() {
+              dump_ui
+              local pt
+              pt=$(python3 - "$1" <<'PYEOF'
+import sys,re
+sub=sys.argv[1]
+try: x=open('/tmp/ui.xml',encoding='utf-8',errors='ignore').read()
+except Exception: sys.exit(0)
+for m in re.finditer(r'<node[^>]*>',x):
+    tag=m.group(0)
+    t=re.search(r'text="([^"]*)"',tag); b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if t and b and sub in t.group(1):
+        x1,y1,x2,y2=map(int,b.groups()); print((x1+x2)//2,(y1+y2)//2); break
+PYEOF
+)
+              if [ -n "$pt" ]; then echo "TAP_TEXT $1 -> $pt"; adb shell input tap $pt; return 0; fi
+              return 1
+            }
+            tap_at_text_y() {
+              dump_ui
+              local pt
+              pt=$(python3 - "$1" "$2" <<'PYEOF'
+import sys,re
+sub=sys.argv[1]; xfix=int(sys.argv[2])
+try: x=open('/tmp/ui.xml',encoding='utf-8',errors='ignore').read()
+except Exception: sys.exit(0)
+for m in re.finditer(r'<node[^>]*>',x):
+    tag=m.group(0)
+    t=re.search(r'text="([^"]*)"',tag); b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if t and b and sub in t.group(1):
+        x1,y1,x2,y2=map(int,b.groups()); print(xfix,(y1+y2)//2); break
+PYEOF
+)
+              if [ -n "$pt" ]; then echo "TAP_Y $1 -> $pt"; adb shell input tap $pt; return 0; fi
+              return 1
+            }
+
+            # ---------- ONLINE: open downloads screen ----------
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "$URL#/downloads"
+            sleep 30
+            adb exec-out screencap -p > shots/10-downloads-online.png
+            tap_text "نزّل" || adb shell input tap 900 1050
+            sleep 45
+            adb exec-out screencap -p > shots/11-after-download.png
+
+            # ---------- CUT THE NETWORK ----------
             adb shell svc wifi disable || true
             adb shell svc data disable || true
             adb shell cmd connectivity airplane-mode enable || true
             adb shell settings put global airplane_mode_on 1 || true
-            adb shell settings put global wifi_on 0 || true
-            adb shell settings put global mobile_data 0 || true
-            sleep 5
+            sleep 6
             (adb shell ping -c 1 -W 3 8.8.8.8 && echo NETWORK_STILL_UP) || echo NETWORK_OFF_CONFIRMED
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
-            sleep 40
-            adb exec-out screencap -p > shots/00-picker.png
-            adb shell input tap 810 1661
+            adb exec-out screencap -p > shots/12-network-cut.png
+
+            # ---------- OFFLINE COLD START: reading ----------
+            adb shell am force-stop app.rawah.quran
+            sleep 3
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "$URL#/surah/1"
+            sleep 25
+            adb exec-out screencap -p > shots/13-offline-reading.png
+
+            # ---------- OFFLINE: play the downloaded surah ----------
+            adb shell am force-stop app.rawah.quran
+            sleep 2
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "$URL#/downloads"
+            sleep 20
+            adb exec-out screencap -p > shots/14-downloads-offline.png
+            tap_at_text_y "سورة الفاتحة" 120 || adb shell input tap 120 1050
+            sleep 10
+            adb exec-out screencap -p > shots/15-playing-offline.png
             sleep 12
-            adb exec-out screencap -p > shots/01-home.png
-            adb shell input tap 675 2077
-            sleep 8
-            adb exec-out screencap -p > shots/02-index.png
-            adb shell input tap 600 872
-            sleep 12
-            adb exec-out screencap -p > shots/03-reading.png
-            adb shell input keyevent 4
-            sleep 4
-            adb shell input tap 125 2077
-            sleep 8
-            adb exec-out screencap -p > shots/04-bookmarks.png
-            adb shell input tap 395 2077
-            sleep 8
-            adb exec-out screencap -p > shots/05-prayer.png
+            adb exec-out screencap -p > shots/16-playing-offline-later.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
