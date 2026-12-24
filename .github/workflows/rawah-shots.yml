@@ -50,7 +50,7 @@ jobs:
             adb exec-out screencap -p > shots/05-prayer.png
             python3 scripts/tap.py "الرئيسية" || true
             sleep 5
-            python3 scripts/tap.py "واصل القراءة" || true
+            python3 scripts/tap.py "سورة الفاتحة" || python3 scripts/tap.py "واصل القراءة" || true
             sleep 10
             adb exec-out screencap -p > shots/06-reading.png
             adb logcat -d > shots/logcat.txt || true
