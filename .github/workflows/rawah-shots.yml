@@ -96,7 +96,7 @@ jobs:
             sleep 2
             adb shell am force-stop app.rawah.quran
             sleep 2
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "https://rawah.local/assets/www/index.html?app=1&geo=1#/prayer"
+            adb shell am start -a android.intent.action.VIEW -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "https://rawah.local/assets/www/index.html?app=1&geo=1"
             sleep 22
             adb exec-out screencap -p > shots/65-geo-prayer.png
             adb shell dumpsys package app.rawah.quran | grep -i "ACCESS_FINE\|ACCESS_COARSE" > shots/geo-perm.txt || true
