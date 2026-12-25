@@ -69,6 +69,11 @@ jobs:
             adb shell input tap 324 2077
             sleep 8
             adb exec-out screencap -p > shots/59-prayer.png
+            adb shell input tap 972 2077
+            sleep 6
+            adb shell input tap 578 1498
+            sleep 8
+            adb exec-out screencap -p > shots/60-qibla.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
