@@ -30,6 +30,9 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
+            adb shell pm grant app.rawah.quran android.permission.ACCESS_FINE_LOCATION || true
+            adb shell pm grant app.rawah.quran android.permission.ACCESS_COARSE_LOCATION || true
+            adb emu geo fix 32.5599 15.5007 || true
             adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
             sleep 30
             adb exec-out screencap -p > shots/40-first-launch.png
@@ -91,6 +94,12 @@ jobs:
             adb exec-out screencap -p > shots/63-launcher.png
             adb shell input keyevent KEYCODE_HOME
             sleep 2
+            adb shell am force-stop app.rawah.quran
+            sleep 2
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "https://rawah.local/assets/www/index.html?app=1&geo=1#/prayer"
+            sleep 12
+            adb exec-out screencap -p > shots/65-geo-prayer.png
+            adb shell dumpsys location | grep -i "last location" | head -3 > shots/geo-state.txt || true
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
