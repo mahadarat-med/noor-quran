@@ -84,6 +84,13 @@ jobs:
             adb shell input tap 578 1401
             sleep 8
             adb exec-out screencap -p > shots/60-qibla.png
+            adb shell input keyevent KEYCODE_HOME
+            sleep 4
+            adb shell input swipe 540 2000 540 700 300
+            sleep 4
+            adb exec-out screencap -p > shots/63-launcher.png
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
