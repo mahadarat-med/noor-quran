@@ -36,6 +36,11 @@ jobs:
             adb shell input tap 810 1661
             sleep 10
             adb exec-out screencap -p > shots/41-home-light-logo.png
+            adb shell input tap 890 215
+            sleep 4
+            adb exec-out screencap -p > shots/42-header-kufi.png
+            adb shell input tap 890 215
+            sleep 3
             adb shell input keyevent 3
             sleep 6
             adb exec-out screencap -p > shots/52-home-screen.png
