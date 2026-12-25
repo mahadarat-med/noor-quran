@@ -30,17 +30,23 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
-            adb shell dumpsys package app.rawah.quran | grep -m1 versionName
             adb shell svc wifi disable || true
             adb shell svc data disable || true
             adb shell cmd connectivity airplane-mode enable || true
             sleep 5
             adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "https://rawah.local/assets/www/index.html?app=1#/about"
             sleep 25
-            adb exec-out screencap -p > shots/about.png
-            adb shell input swipe 540 1800 540 700 400
+            adb shell input swipe 540 1900 540 500 300
             sleep 3
-            adb exec-out screencap -p > shots/about2.png
+            adb shell input swipe 540 1900 540 500 300
+            sleep 3
+            adb exec-out screencap -p > shots/rights1.png
+            adb shell input swipe 540 1900 540 500 300
+            sleep 3
+            adb exec-out screencap -p > shots/rights2.png
+            adb shell input swipe 540 1900 540 500 300
+            sleep 3
+            adb exec-out screencap -p > shots/rights3.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
