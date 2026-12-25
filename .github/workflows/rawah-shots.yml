@@ -32,21 +32,18 @@ jobs:
             adb install -r /tmp/rawah.apk
             adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
             sleep 30
-            adb exec-out screencap -p > shots/30-first-launch.png
+            adb exec-out screencap -p > shots/40-first-launch.png
             adb shell input tap 810 1661
+            sleep 10
+            adb exec-out screencap -p > shots/41-home-light-logo.png
+            adb shell input keyevent 3
+            sleep 6
+            adb exec-out screencap -p > shots/42-launcher-icon.png
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
             sleep 8
-            adb exec-out screencap -p > shots/31-first-launch-home.png
             adb shell input tap 120 210
             sleep 6
-            adb exec-out screencap -p > shots/32-after-toggle-dark.png
-            adb shell am force-stop app.rawah.quran
-            sleep 3
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
-            sleep 20
-            adb exec-out screencap -p > shots/33-dark-after-restart.png
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity -d "https://rawah.local/assets/www/index.html?app=1#/settings"
-            sleep 12
-            adb exec-out screencap -p > shots/34-settings.png
+            adb exec-out screencap -p > shots/43-home-dark.png
             adb logcat -d > shots/logcat.txt || true
             ls -la shots
 
