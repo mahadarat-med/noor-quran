@@ -85,8 +85,13 @@ jobs:
             adb shell input swipe 540 1900 540 600 350
             sleep 3
             adb exec-out screencap -p > shots/66-prayer-bottom.png
+            adb shell settings put secure location_mode 3 || true
+            adb shell cmd location providers add-test-provider test --requiresNetwork false --requiresSatellite false --requiresCell false --hasMonetaryCost false --supportsAltitude false --supportsSpeed false --supportsBearing false --powerRequirement 1 --accuracy 1 || true
+            adb shell cmd location providers set-test-provider-location test --location 15.5007,32.5599 --accuracy 5 || true
+            adb shell cmd location providers set-test-provider-enabled test true || true
+            sleep 3
             adb shell input tap 540 1458
-            sleep 9
+            sleep 22
             adb exec-out screencap -p > shots/67-geo-result.png
             adb shell input swipe 540 600 540 1900 350
             sleep 2
