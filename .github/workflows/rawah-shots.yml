@@ -31,11 +31,19 @@ jobs:
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             adb install -r /tmp/rawah.apk
             adb shell pm grant app.rawah.quran android.permission.ACCESS_FINE_LOCATION || true
+            adb shell pm grant app.rawah.quran android.permission.POST_NOTIFICATIONS || true
             adb shell pm grant app.rawah.quran android.permission.ACCESS_COARSE_LOCATION || true
             adb emu geo fix 32.5599 15.5007 || true
-            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity
+            adb shell am start -n app.rawah.quran/dev.rawah.twa.LauncherActivity --ez rawah.testNotification true
             sleep 30
             adb exec-out screencap -p > shots/40-first-launch.png
+            adb shell dumpsys alarm > shots/alarms.txt
+            adb shell cmd statusbar expand-notifications
+            sleep 4
+            adb exec-out screencap -p > shots/70-prayer-notif.png
+            adb shell dumpsys notification > shots/notif.txt
+            adb shell cmd statusbar collapse
+            sleep 2
             adb shell input tap 810 1661
             sleep 10
             adb exec-out screencap -p > shots/41-home-light-logo.png
