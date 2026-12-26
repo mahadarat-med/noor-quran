@@ -68,6 +68,9 @@ jobs:
             adb shell input tap 108 2077
             sleep 6
             adb exec-out screencap -p > shots/56-more.png
+            adb shell input swipe 540 1700 540 650 350
+            sleep 3
+            adb exec-out screencap -p > shots/56b-more-contact.png
             adb shell input tap 540 2077
             sleep 6
             adb exec-out screencap -p > shots/57-adhkar.png
